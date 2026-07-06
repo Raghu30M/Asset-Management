@@ -1,0 +1,110 @@
+extends ../layouts/layout
+
+block content
+
+    .container-fluid.p-0
+
+        #appWrapper.d-flex.min-vh-100
+
+            #sidebarColumn
+
+                include ../layouts/sidebar
+
+            #contentColumn.flex-grow-1
+
+                include ../layouts/header
+
+                .container-fluid.mt-3
+
+                    .card
+
+                        .card-header.bg-white
+
+                            .row.g-3.align-items-end
+
+                                .col-lg-3.col-md-6
+
+                                    label.form-label Search
+
+                                    input.form-control(
+                                        id="search"
+                                        type="text"
+                                        placeholder="Search History"
+                                    )
+
+                                .col-lg-3.col-md-6
+
+                                    label.form-label Asset
+
+                                    select.form-select(id="asset")
+
+                                        option(value="")
+                                            | All
+
+                                        each asset in assets
+
+                                            option(value=asset.id)
+                                                = asset.asset_code
+
+                                .col-lg-3.col-md-6
+
+                                    label.form-label Employee
+
+                                    select.form-select(id="employee")
+
+                                        option(value="")
+                                            | All
+
+                                        each employee in employees
+
+                                            option(value=employee.id)
+                                                = employee.name
+
+                                .col-lg-3.col-md-6
+
+                                    label.form-label Status
+
+                                    select.form-select(id="status")
+
+                                        option(value="")
+                                            | All
+
+                                        option(value="Stock")
+                                            | Stock
+
+                                        option(value="Assigned")
+                                            | Assigned
+
+                                        option(value="Returned")
+                                            | Returned
+
+                                        option(value="Scrap")
+                                            | Scrap
+
+                        .card-body
+
+                            .table-responsive
+
+                                table.table.table-bordered.table-hover.w-100(
+                                    id="historyTable"
+                                )
+
+                                    thead
+
+                                        tr
+
+                                            th Asset Code
+                                            th Asset Model
+                                            th Serial No
+                                            th Category
+                                            th Employee
+                                            th Status
+                                            th Remarks
+                                            th(style="width:180px")
+                                               | Date
+
+                                    tbody
+
+block scripts
+
+    script(src="/js/assetHistory.js")

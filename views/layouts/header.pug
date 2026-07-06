@@ -1,0 +1,32 @@
+nav.navbar.navbar-expand.bg-white.border-bottom.px-3.py-3
+
+    .container-fluid
+
+        button.btn.btn-link.text-dark.p-0(
+            id="sidebarToggle"
+            type="button"
+        )
+
+            i.bi.bi-list.fs-2
+
+        .dropdown.ms-auto
+
+            button.btn.dropdown-toggle(
+                type="button"
+                data-bs-toggle="dropdown"
+            )
+
+                | Admin
+
+            ul.dropdown-menu.dropdown-menu-end
+
+                li
+
+                    a.dropdown-item(
+                        href="javascript:void(0)"
+                        id="logoutBtn"
+                    )
+
+                        i.bi.bi-box-arrow-right.me-2
+
+                        | Logout

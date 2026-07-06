@@ -1,0 +1,58 @@
+mixin assetCategoryModal()
+
+    .modal.fade(
+        id="assetCategoryModal"
+        tabindex="-1"
+        aria-hidden="true"
+    )
+
+        .modal-dialog.modal-dialog-centered
+
+            .modal-content
+
+                .modal-header
+
+                    h5.modal-title#assetCategoryModalTitle
+                        | Add Asset Category
+
+                    button.btn-close(
+                        type="button"
+                        data-bs-dismiss="modal"
+                    )
+
+                .modal-body
+
+                    form#assetCategoryForm
+
+                        input(
+                            type="hidden"
+                            id="categoryId"
+                        )
+
+                        .mb-3
+
+                            label.form-label Category Name
+
+                            input.form-control(
+                                id="categoryName"
+                                type="text"
+                                placeholder="Enter Category Name"
+                            )
+
+                            small.text-danger#categoryNameError
+
+                .modal-footer
+
+                    button.btn.btn-secondary(
+                        type="button"
+                        data-bs-dismiss="modal"
+                    )
+
+                        | Cancel
+
+                    button.btn.btn-dark(
+                        type="button"
+                        id="saveCategoryBtn"
+                    )
+
+                        | Save Category

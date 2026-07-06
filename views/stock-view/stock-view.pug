@@ -1,0 +1,113 @@
+extends ../layouts/layout
+
+block content
+
+    .container-fluid.p-0
+
+        #appWrapper.d-flex.min-vh-100
+
+            #sidebarColumn
+
+                include ../layouts/sidebar
+
+            #contentColumn.flex-grow-1
+
+                include ../layouts/header
+
+                .container-fluid.mt-3
+
+                    .card.shadow-sm
+
+                        .card-header.bg-white
+
+                            .row.g-3.align-items-end
+
+                                .col-lg-4.col-md-6
+
+                                    label.form-label Search
+
+                                    input.form-control(
+                                        id="search"
+                                        type="text"
+                                        placeholder="Search Asset"
+                                    )
+
+                                .col-lg-3.col-md-6
+
+                                    label.form-label Category
+
+                                    select.form-select(id="filterCategory")
+
+                                        option(value="")
+                                            | All
+
+                                        each category in categories
+
+                                            option(value=category.id)
+                                                = category.category_name
+
+                                .col-lg-3.col-md-6
+
+                                    label.form-label Branch
+
+                                    select.form-select(id="filterBranch")
+
+                                        option(value="")
+                                            | All
+
+                                        each branch in branches
+
+                                            option(value=branch.id)
+                                                = branch.name
+
+                        .card-body
+
+                            .table-responsive
+
+                                table.table.table-bordered.table-hover.w-100(
+                                    id="stockTable"
+                                )
+
+                                    thead
+
+                                        tr
+
+                                            th Asset Code
+                                            th Asset Model
+                                            th Serial No
+                                            th Category
+                                            th Branch
+                                            th.text-end Purchase Price
+
+                                    tbody
+
+                        .card-footer.bg-white
+
+                            .row
+
+                                .col-md-6
+
+                                    h6.mb-0
+
+                                        | Total Assets :
+
+                                        span.fw-bold.ms-2(
+                                            id="totalAssets"
+                                        )
+                                           | 0
+
+                                .col-md-6.text-md-end.mt-2.mt-md-0
+
+                                    h6.mb-0
+
+                                        | Total Value :
+
+                                        span.fw-bold.ms-2(
+                                            id="totalValue"
+                                        )
+
+                                            | ₹0.00
+
+block scripts
+
+    script(src="/js/stockView.js")

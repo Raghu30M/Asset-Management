@@ -1,0 +1,138 @@
+mixin employeeModal(branches)
+
+    .modal.fade(
+        id="employeeModal"
+        tabindex="-1"
+        aria-hidden="true"
+    )
+
+        .modal-dialog.modal-lg.modal-dialog-centered
+
+            .modal-content
+
+                .modal-header
+
+                    h5.modal-title#employeeModalTitle
+                        | Add Employee
+
+                    button.btn-close(
+                        type="button"
+                        data-bs-dismiss="modal"
+                    )
+
+                .modal-body
+
+                    form#employeeForm
+
+                        input(
+                            type="hidden"
+                            id="employeeId"
+                        )
+
+                        .row.g-3
+
+                            .col-md-6
+
+                                label.form-label Employee Code
+
+                                input.form-control(
+                                    id="employeeCode"
+                                    type="text"
+                                    placeholder="Enter Employee Code"
+                                )
+
+                                small.text-danger#employeeCodeError
+
+                            .col-md-6
+
+                                label.form-label Employee Name
+
+                                input.form-control(
+                                    id="employeeName"
+                                    type="text"
+                                    placeholder="Enter Employee Name"
+                                )
+
+                                small.text-danger#employeeNameError
+
+                            .col-md-6
+
+                                label.form-label Email
+
+                                input.form-control(
+                                    id="employeeEmail"
+                                    type="email"
+                                    placeholder="Enter Email"
+                                )
+
+                                small.text-danger#employeeEmailError
+
+                            .col-md-6
+
+                                label.form-label Phone
+
+                                input.form-control(
+                                    id="employeePhone"
+                                    type="number"
+                                    placeholder="Enter Phone"
+                                )
+
+                                small.text-danger#employeePhoneError
+
+                            .col-md-6
+
+                                label.form-label Designation
+
+                                input.form-control(
+                                    id="designation"
+                                    type="text"
+                                    placeholder="Enter Designation"
+                                )
+
+                                small.text-danger#designationError
+
+                            .col-md-6
+
+                                label.form-label Branch
+
+                                select.form-select(
+                                    id="branchId"
+                                )
+
+                                    option(value="")
+                                        | Select Branch
+
+                                    each branch in branches
+
+                                        option(value=branch.id)
+                                            = branch.name
+
+                                small.text-danger#branchIdError
+
+                            .col-md-6
+
+                                label.form-label Status
+
+                                select.form-select(
+                                    id="employeeStatus"
+                                )
+
+                                    option(value="true")
+                                        | Active
+
+                                    option(value="false")
+                                        | Inactive
+
+                .modal-footer
+
+                    button.btn.btn-secondary(
+                        type="button"
+                        data-bs-dismiss="modal"
+                    )
+                        | Cancel
+
+                    button.btn.btn-dark(
+                        id="saveEmployeeBtn"
+                        type="button"
+                    )
+                        | Save Employee

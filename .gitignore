@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Build
+dist/
+build/
+
+# Package files
+package-lock.json

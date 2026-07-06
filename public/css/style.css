@@ -1,0 +1,66 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.login-logo {
+    display: block;
+    width: 80px;
+    margin: auto;
+    margin-bottom: 20px;
+}
+
+.nav-link.active {
+    background: #e9ecef;
+    color: #000 !important;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    background: #f8f9fa;
+}
+
+#appWrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+#sidebarColumn {
+    width: 260px;
+    flex-shrink: 0;
+    background: #fff;
+    border-right: 1px solid #dee2e6;
+    transition: all 0.25s ease;
+}
+
+#contentColumn {
+    flex: 1;
+    overflow-x: auto;
+}
+
+#sidebarBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1040;
+}
+
+.sidebar-mobile {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1050;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-hidden {
+    display: none !important;
+}
+
+.dt-length label {
+    margin-left: 8px;
+    text-transform: capitalize;
+}

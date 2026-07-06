@@ -1,0 +1,126 @@
+extends ../layouts/layout
+
+include assetModal
+
+include ../common/deleteModal
+
+block content
+
+    .container-fluid.p-0
+
+        #appWrapper.d-flex.min-vh-100
+
+            #sidebarColumn
+
+                include ../layouts/sidebar
+
+            #contentColumn.flex-grow-1
+
+                include ../layouts/header
+
+                .container-fluid.mt-3
+
+                    .card
+
+                        .card-header.bg-white
+
+                            .row.g-3.align-items-end
+
+                                .col-lg-3.col-md-6
+
+                                    label.form-label Search
+
+                                    input.form-control(
+                                        id="search"
+                                        type="text"
+                                        placeholder="Search Asset"
+                                    )
+
+                                .col-lg-2.col-md-6
+
+                                    label.form-label Category
+
+                                    select.form-select(id="filterCategory")
+
+                                        option(value="")
+                                            | All
+
+                                        each category in categories
+
+                                            option(value=category.id)
+                                                = category.category_name
+
+                                .col-lg-2.col-md-6
+
+                                    label.form-label Branch
+
+                                    select.form-select(id="filterBranch")
+
+                                        option(value="")
+                                            | All
+
+                                        each branch in branches
+
+                                            option(value=branch.id)
+                                                = branch.name
+
+                                .col-lg-2.col-md-6
+
+                                    label.form-label Status
+
+                                    select.form-select(id="filterStatus")
+
+                                        option(value="")
+                                            | All
+
+                                        option(value="Assigned")
+                                            | Assigned
+
+                                        option(value="Returned")
+                                            | Returned
+
+                                        option(value="Stock")
+                                            | Stock
+
+                                .col-lg.text-lg-end
+
+                                    button.btn.btn-dark(
+                                        id="addAssetBtn"
+                                        type="button"
+                                    )
+
+                                        i.bi.bi-plus-lg.me-2
+
+                                        | Add Asset
+
+                        .card-body
+
+                            .table-responsive
+
+                                table.table.table-bordered.table-hover.w-100(
+                                    id="assetTable"
+                                )
+
+                                    thead
+
+                                        tr
+
+                                            th Asset Code
+                                            th Asset Model
+                                            th Category
+                                            th Serial No
+                                            th Branch
+                                            th Price
+                                            th Employee
+                                            th Status
+                                            th(width="90") Action
+
+                                    tbody
+
+    +assetModal()
+
+    +deleteModal()
+
+block scripts
+
+    script(src="/js/asset.js")

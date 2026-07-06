@@ -1,0 +1,74 @@
+extends ../layouts/layout
+
+include assetCategoryModal
+
+include ../common/deleteModal
+
+block content
+
+    .container-fluid.p-0
+
+        #appWrapper.d-flex.min-vh-100
+
+            #sidebarColumn
+
+                include ../layouts/sidebar
+
+            #contentColumn.flex-grow-1
+
+                include ../layouts/header
+
+                .container-fluid.mt-3
+
+                    .card
+
+                        .card-header.bg-white
+
+                            .row.g-3.align-items-end
+
+                                .col-lg-4.col-md-6
+
+                                    label.form-label Search
+
+                                    input.form-control(
+                                        id="search"
+                                        type="text"
+                                        placeholder="Search Category"
+                                    )
+
+                                .col-lg.text-lg-end
+
+                                    button.btn.btn-dark(
+                                        id="addCategoryBtn"
+                                        type="button"
+                                    )
+
+                                        i.bi.bi-plus-lg.me-2
+
+                                        | Add Category
+
+                        .card-body
+
+                            .table-responsive
+
+                                table.table.table-bordered.table-hover.w-100(
+                                    id="categoryTable"
+                                )
+
+                                    thead
+
+                                        tr
+
+                                            th Category Name
+
+                                            th(width="90") Action
+
+                                    tbody
+
+    +assetCategoryModal()
+
+    +deleteModal()
+
+block scripts
+
+    script(src="/js/assetCategory.js")

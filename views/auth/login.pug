@@ -1,0 +1,52 @@
+extends ../layouts/layout
+
+block content
+
+    .container-fluid.vh-100.d-flex.justify-content-center.align-items-center
+
+        .row.w-100.justify-content-center
+
+            .col-12.col-sm-10.col-md-6.col-lg-4
+
+                .login-card.p-4.shadow.bg-white.rounded
+
+                    img.login-logo.img-fluid.mx-auto.d-block.mb-3(
+                        src="/images/am-logo.png"
+                        alt="logo"
+                    )
+
+                    h4.text-center.mb-4
+                        | Asset Management
+
+                    form#loginForm
+
+                        .mb-3
+                            input.form-control.form-control-lg(
+                                type="text"
+                                name="username"
+                                id="username"
+                                placeholder="Username"
+                                autocomplete="off"
+                            )
+                        
+                            small.text-danger#usernameError
+
+                        .mb-4
+                            input.form-control.form-control-lg(
+                                type="password"
+                                name="password"
+                                id="password"
+                                placeholder="Password"
+                            )
+
+                            small.text-danger#passwordError
+
+                        button.btn.btn-dark.w-100.btn-lg#loginBtn(
+                            type="submit"
+                        )
+                            | Login
+
+block scripts
+
+    script(src="/js/auth.js")
+    script(src="/js/login.js")

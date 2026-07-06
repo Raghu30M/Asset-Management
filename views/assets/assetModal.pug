@@ -1,0 +1,193 @@
+mixin assetModal()
+
+    .modal.fade(
+        id="assetModal"
+        tabindex="-1"
+        aria-hidden="true"
+    )
+
+        .modal-dialog.modal-lg.modal-dialog-centered
+
+            .modal-content
+
+                .modal-header
+
+                    h5.modal-title#assetModalTitle
+                        | Add Asset
+
+                    button.btn-close(
+                        type="button"
+                        data-bs-dismiss="modal"
+                    )
+
+                .modal-body
+
+                    form#assetForm
+
+                        input(
+                            type="hidden"
+                            id="assetId"
+                        )
+
+                        .row.g-3
+
+                            .col-md-6
+
+                                label.form-label Asset Code
+
+                                input.form-control(
+                                    id="assetCode"
+                                    type="text"
+                                    readonly
+                                )
+
+                            .col-md-6
+
+                                label.form-label Asset Model
+
+                                input.form-control(
+                                    id="assetName"
+                                    type="text"
+                                    placeholder="Enter Asset Model"
+                                )
+
+                                small.text-danger#assetNameError
+
+                            .col-md-6
+
+                                label.form-label Category
+
+                                select.form-select(id="categoryId")
+
+                                    option(value="")
+                                        | Select Category
+
+                                    each category in categories
+
+                                        option(value=category.id)
+                                            = category.category_name
+
+                                small.text-danger#categoryError
+
+                            .col-md-6
+
+                                label.form-label Serial Number
+
+                                input.form-control(
+                                    id="serialNumber"
+                                    type="text"
+                                    placeholder="Enter Serial Number"
+                                )
+
+                                small.text-danger#serialNumberError
+
+                            .col-md-6
+
+                                label.form-label Purchase Date
+
+                                input.form-control(
+                                    id="purchaseDate"
+                                    type="date"
+                                )
+
+                                small.text-danger#purchaseDateError
+
+                            .col-md-6
+
+                                label.form-label Purchase Price
+
+                                input.form-control(
+                                    id="purchasePrice"
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="Enter Purchase Price"
+                                )
+
+                                small.text-danger#purchasePriceError
+
+                            .col-md-6
+
+                                label.form-label Branch
+
+                                select.form-select(id="branchId")
+
+                                    option(value="")
+                                        | Select Branch
+
+                                    each branch in branches
+
+                                        option(value=branch.id)
+                                            = branch.name
+
+                                small.text-danger#branchError
+
+                            .col-md-6#statusSection
+
+                                label.form-label Status
+
+                                select.form-select(id="status")
+
+                                    option(value="Assigned")
+                                        | Assigned
+
+                                    option(value="Returned")
+                                        | Returned
+
+                                    option(value="Scrap")
+                                        | Scrap
+                                    option(value="Stock") 
+                                        | Stock
+
+                                small.text-danger#statusError
+
+                            .col-md-12#employeeSection
+
+                                label.form-label Employee
+
+                                select.form-select(
+                                    id="employeeId"
+                                    disabled
+                                )
+
+                                    option(value="")
+                                        | Select Employee
+
+                                    each employee in employees
+
+                                        option(value=employee.id)
+                                            = employee.name
+
+                                small.text-danger#employeeError
+
+                            .col-md-12#returnReasonSection
+
+                                label.form-label
+
+                                    | Return Reason
+
+                                    span.text-muted
+                                        | (Optional)
+
+                                input.form-control(
+                                    id="returnReason"
+                                    type="text"
+                                    maxlength="100"
+                                    placeholder="Upgrade / Repair / Resignation"
+                                )    
+
+                .modal-footer
+
+                    button.btn.btn-secondary(
+                        type="button"
+                        data-bs-dismiss="modal"
+                    )
+
+                        | Cancel
+
+                    button.btn.btn-dark(
+                        id="saveAssetBtn"
+                        type="button"
+                    )
+
+                        | Save Asset

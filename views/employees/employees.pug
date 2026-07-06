@@ -1,0 +1,90 @@
+extends ../layouts/layout
+include employeeModal
+include ../common/deleteModal
+
+block content
+
+    .container-fluid.p-0
+
+        #appWrapper.d-flex.min-vh-100
+
+            #sidebarColumn
+
+                include ../layouts/sidebar
+
+            #contentColumn.flex-grow-1
+
+                include ../layouts/header
+
+                .container-fluid.mt-3
+
+                    .card
+
+                        .card-header.bg-white
+
+                            .row.g-3.align-items-end
+
+                                .col-lg-4.col-md-6
+
+                                    label.form-label Search
+
+                                    input.form-control(
+                                        id="search"
+                                        type="text"
+                                        placeholder="Search Employee"
+                                    )
+
+                                .col-lg-3.col-md-6
+
+                                    label.form-label Status
+
+                                    select.form-select(id="status")
+
+                                        option(value="")
+                                            | All
+
+                                        option(value="true")
+                                            | Active
+
+                                        option(value="false")
+                                            | Inactive
+
+                                .col-lg.text-lg-end
+
+                                    button.btn.btn-dark(
+                                        id="addEmployeeBtn"
+                                        type="button"
+                                    )
+
+                                        i.bi.bi-plus-lg.me-2
+
+                                        | Add Employee
+                           
+                        .card-body
+
+                            .table-responsive
+
+                                table.table.table-bordered.table-hover.w-100(
+                                    id="employeeTable"
+                                )
+
+                                    thead
+
+                                        tr
+
+                                            th Employee Code
+                                            th Employee Name
+                                            th Email
+                                            th Phone
+                                            th Designation
+                                            th Branch
+                                            th Status
+                                            th Action
+
+                                    tbody
+                                +employeeModal(branches)
+                                +deleteModal()
+
+block scripts
+
+    script(src="/js/employee.js")

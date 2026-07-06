@@ -1,0 +1,91 @@
+.d-flex.flex-column.h-100.bg-white.border-end
+
+    .d-flex.align-items-center.justify-content-between.p-3.border-bottom
+
+        .d-flex.align-items-center.gap-2
+
+            img(
+                src="/images/am-logo.png"
+                width="40"
+                height="40"
+            )
+
+            h6.mb-0.fw-bold.text-nowrap
+                | Asset Management
+
+        button.btn.btn-sm.d-md-none(
+            id="closeSidebar"
+            type="button"
+        )
+            i.bi.bi-x-lg
+
+    ul.nav.flex-column.p-3.flex-grow-1
+
+        li.nav-item.mb-2
+
+            a.nav-link.rounded.py-2.px-3(
+                href="/employees"
+                class=activeMenu === "employees" ? "active" : "text-dark"
+            )
+
+                i.bi.bi-people.me-2
+
+                | Employees
+
+        li.nav-item.mb-2
+
+            a.nav-link.rounded.py-2.px-3(
+                href="/asset-categories"
+                class=activeMenu === "asset-categories" ? "active" : "text-dark"
+            )
+
+                i.bi.bi-grid.me-2
+
+                | Asset Category
+
+        li.nav-item.mb-2
+
+            a.nav-link.rounded.py-2.px-3(
+                href="/assets"
+                class=activeMenu === "assets" ? "active" : "text-dark"
+            )
+
+                i.bi.bi-laptop.me-2
+
+                | Assets
+
+        li.nav-item
+
+            a.nav-link.rounded.py-2.px-3(
+                href="/asset-history"
+                class=activeMenu === "asset-history" ? "active" : "text-dark"
+            )
+
+                i.bi.bi-clock-history.me-2
+
+                | Asset History
+
+        li.nav-item
+
+            a.nav-link.rounded.py-2.px-3(
+                href="/stock-view"
+                class=currentPath === "/stock-view" ? "active" : "text-dark"
+            )
+
+                i.bi.bi-box-seam.me-2
+
+                | Stock View
+
+    .border-top.mt-auto
+
+        ul.nav.flex-column.p-3
+
+            li.nav-item
+
+                a#logoutBtnSidebar.nav-link.text-dark.rounded.py-2.px-3(
+                    href="javascript:void(0)"
+                )
+
+                    i.bi.bi-box-arrow-right.me-2
+
+                    | Logout
