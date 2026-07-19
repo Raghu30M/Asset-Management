@@ -69,9 +69,13 @@ exports.getHistory = async (query) => {
                         [Op.iLike]: `%${search}%`,
                     },
                 },
-
                 {
                     asset_name: {
+                        [Op.iLike]: `%${search}%`,
+                    },
+                },
+                {
+                    serial_number: {
                         [Op.iLike]: `%${search}%`,
                     },
                 },
@@ -100,22 +104,13 @@ exports.getHistory = async (query) => {
                         },
                     ],
 
-                    where: Object.keys(assetWhere).length
-                        ? assetWhere
-                        : undefined,
+                    where: search ? assetWhere : undefined,
                 },
 
                 {
                     model: Employee,
                     attributes: ["id", "name"],
                     required: false,
-                    where: search
-                        ? {
-                              name: {
-                                  [Op.iLike]: `%${search}%`,
-                              },
-                          }
-                        : undefined,
                 },
             ],
 
