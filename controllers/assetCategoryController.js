@@ -5,7 +5,7 @@ const response = require("../utils/response");
 exports.index = (req, res) => {
     return res.render("asset-categories/asset-categories", {
         title: "Asset Categories",
-        activeMenu: "asset-categories",
+        activeMenu: "asset-categories", 
     });
 };
 
