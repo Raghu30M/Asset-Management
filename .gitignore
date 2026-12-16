@@ -7,6 +7,3 @@ node_modules/
 # Build
 dist/
 build/
-
-# Package files
-package-lock.json
