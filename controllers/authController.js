@@ -15,7 +15,7 @@ exports.login = async (req, res) => {
             status: false,
             statusCode: 500,
             data: null,
-            message: error.message,
+            message: error.message
         });
     }
 };
